@@ -302,19 +302,6 @@ export const MOCK_ROLE_LIST: SystemRoleItem[] = [
     remark: '',
     status: 1,
   },
-  // 额外的模拟角色数据（用于表格滚动/分页等场景验证）
-  ...Array.from({ length: 30 }, (_, idx): SystemRoleItem => {
-    const id = 4 + idx;
-    return {
-      createTime: nowText(),
-      id,
-      name: `测试角色-${String(id).padStart(2, '0')}`,
-      // 部分角色给全量权限，便于权限树展示/回显测试
-      permissions: id % 7 === 0 ? getMenuIds(MOCK_MENU_LIST) : [],
-      remark: id % 3 === 0 ? '示例角色' : '',
-      status: id % 5 === 0 ? 0 : 1,
-    };
-  }),
 ];
 
 /**

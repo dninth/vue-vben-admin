@@ -9,7 +9,7 @@ export const overridesPreferences = defineOverridesPreferences({
   // overrides
   app: {
     accessMode: 'backend',
-    name: 'LGF',
+    name: 'vben',
     defaultHomePath: '/workspace',
     authPageLayout: 'panel-center',
   },
