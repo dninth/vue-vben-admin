@@ -2,8 +2,6 @@ import path from 'node:path';
 
 import { execa } from 'execa';
 
-export * from '@changesets/git';
-
 /**
  * 获取暂存区文件
  */
@@ -31,4 +29,12 @@ async function getStagedFiles(): Promise<string[]> {
   }
 }
 
-export { getStagedFiles };
+/**
+ * 将文件添加到暂存区
+ */
+async function gitAdd(pathToFile: string, cwd: string): Promise<boolean> {
+  const gitCmd = await execa('git', ['add', pathToFile], { cwd });
+  return gitCmd.exitCode === 0;
+}
+
+export { getStagedFiles, gitAdd };
