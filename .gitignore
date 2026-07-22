@@ -50,3 +50,10 @@ vite.config.ts.*
 *.sw?
 .history
 .cursor
+
+# AI 辅助工具与工作流配置(仅本机使用)
+.agents
+.claude
+.codex
+.trellis
+AGENTS.md
