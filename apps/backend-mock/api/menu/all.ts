@@ -14,7 +14,16 @@ export default eventHandler(async (event) => {
 
   // Backend accessMode uses this menu list to generate dynamic routes.
   // Keep `Profile` route available (but hidden in menu) for the user dropdown.
-  const menus = structuredClone(getMenus()).filter((item) => {
+  // 按钮节点(type=button)只用于权限码，不能生成路由；停用菜单(status!==1)也不下发。
+  const filterRoutable = (items: any[]): any[] =>
+    items
+      .filter((item) => item.type !== 'button' && item.status === 1)
+      .map((item) => ({
+        ...item,
+        children: item.children ? filterRoutable(item.children) : undefined,
+      }));
+
+  const menus = filterRoutable(structuredClone(getMenus())).filter((item) => {
     if (item.path === '/system') {
       return canAccessSystem;
     }
